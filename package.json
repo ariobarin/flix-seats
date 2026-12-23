@@ -4,9 +4,11 @@
   "private": true,
   "description": "Search FlixBus trips and view live seat availability.",
   "scripts": {
-    "check": "node --check api/seats.mjs && node --check public/app.js"
+    "check": "node --check src/worker.js && node --check public/app.js",
+    "dev": "npx wrangler@4 dev",
+    "deploy": "npx wrangler@4 deploy"
   },
   "engines": {
-    "node": "24.x"
+    "node": ">=22"
   }
 }

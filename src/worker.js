@@ -1,7 +1,7 @@
 const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const reply = (body, status = 200) => Response.json(body, { status, headers:{ "Cache-Control":"no-store" } });
 
-export async function POST(request) {
+async function seats(request) {
   let input;
   try { input = await request.json(); }
   catch { return reply({ error:"Invalid JSON" }, 400); }
@@ -25,3 +25,11 @@ export async function POST(request) {
   if (!response.ok) return reply({ error:response.status === 404 ? "No seat map is available for this trip" : "FlixBus did not return this data" }, response.status === 404 ? 404 : 502);
   return reply(await response.json());
 }
+
+export default {
+  async fetch(request, env) {
+    const { pathname } = new URL(request.url);
+    if (pathname === "/api/seats") return request.method === "POST" ? seats(request) : reply({ error:"Method not allowed" }, 405);
+    return env.ASSETS.fetch(request);
+  }
+};
